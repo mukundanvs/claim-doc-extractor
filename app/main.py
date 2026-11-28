@@ -1,7 +1,7 @@
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from pypdf.errors import PdfReadError
 
-from app.extractor import extract_text, parse_fields
+from app.extractor import extract_key_values, extract_text, parse_fields
 
 app = FastAPI(title="Claim Document Extractor")
 
@@ -23,5 +23,6 @@ async def extract(file: UploadFile = File(...)):
     return {
         "filename": file.filename,
         "fields": parse_fields(text),
+        "all_fields": extract_key_values(text),
         "characters": len(text),
     }
