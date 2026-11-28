@@ -1,0 +1,58 @@
+main {
+  max-width: 640px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+.drop {
+  display: block;
+  border: 2px dashed #9aa5b1;
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.drop.over {
+  background: rgba(28, 126, 214, 0.15);
+  border-color: #1c7ed6;
+}
+
+button {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid #9aa5b1;
+}
+
+th {
+  text-transform: capitalize;
+}
+
+.missing {
+  opacity: 0.5;
+  font-style: italic;
+}
+
+.error {
+  color: #e03131;
+}
