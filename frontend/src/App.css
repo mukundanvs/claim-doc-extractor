@@ -34,7 +34,7 @@ button:disabled {
 table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 1.5rem;
+  margin-top: 0.5rem;
 }
 
 th,
@@ -55,4 +55,9 @@ th {
 
 .error {
   color: #e03131;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-top: 2rem;
 }
