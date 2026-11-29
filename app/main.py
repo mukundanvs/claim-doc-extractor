@@ -1,9 +1,14 @@
+from pathlib import Path
+
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.staticfiles import StaticFiles
 from pypdf.errors import PdfReadError
 
 from app.extractor import extract_key_values, extract_text, parse_fields
 
 app = FastAPI(title="Claim Document Extractor")
+
+STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 
 
 @app.get("/health")
@@ -26,3 +31,9 @@ async def extract(file: UploadFile = File(...)):
         "all_fields": extract_key_values(text),
         "characters": len(text),
     }
+
+
+# Serve the built React app when it exists (inside Docker). Mounted last so
+# the API routes above take priority.
+if STATIC_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="frontend")
