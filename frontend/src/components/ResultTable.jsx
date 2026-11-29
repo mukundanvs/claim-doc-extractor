@@ -40,6 +40,16 @@ export default function ResultTable({ fields, allFields }) {
                 </button>
             </div>
 
+            <div
+                className="meter"
+                role="img"
+                aria-label={`${found.length} of ${total} key fields found`}
+            >
+                {Object.entries(fields).map(([name, value]) => (
+                    <span key={name} className={value ? 'on' : ''} />
+                ))}
+            </div>
+
             <dl className="fields">
                 {Object.entries(fields).map(([name, value], i) => (
                     <div className="row" key={name}>
