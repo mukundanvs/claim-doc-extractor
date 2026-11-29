@@ -3,6 +3,19 @@ import './App.css'
 import UploadBox from './components/UploadBox'
 import ResultTable from './components/ResultTable'
 
+function EmptySheet({ loading }) {
+  return (
+    <div className="empty">
+      <h2>{loading ? 'Reading the document' : 'Nothing extracted yet'}</h2>
+      <p>
+        {loading
+          ? 'This usually takes a second or two.'
+          : 'Choose a claim PDF and select Extract fields. Results appear here, with the text taken from the document highlighted.'}
+      </p>
+    </div>
+  )
+}
+
 export default function App() {
   const [file, setFile] = useState(null)
   const [fields, setFields] = useState(null)
@@ -14,9 +27,10 @@ export default function App() {
     setFields(null)
     setAllFields({})
     setError('')
-    if (!selected || selected.type !== 'application/pdf') {
+    if (!selected) return
+    if (selected.type !== 'application/pdf') {
       setFile(null)
-      setError('Please choose a PDF file.')
+      setError('That file is not a PDF. Choose a file ending in .pdf.')
       return
     }
     setFile(selected)
@@ -32,7 +46,7 @@ export default function App() {
       body.append('file', file)
       const res = await fetch('/extract', { method: 'POST', body })
       const data = await res.json()
-      if (!res.ok) throw new Error(data.detail || 'Request failed')
+      if (!res.ok) throw new Error(data.detail || 'The server could not read this file.')
       setFields(data.fields)
       setAllFields(data.all_fields)
     } catch (err) {
@@ -43,15 +57,35 @@ export default function App() {
   }
 
   return (
-    <main>
-      <h1>Claim Document Extractor</h1>
-      <p>Upload a claim PDF to extract its key fields.</p>
-      <UploadBox file={file} onSelect={handleSelect} />
-      <button onClick={handleExtract} disabled={!file || loading}>
-        {loading ? 'Extracting...' : 'Extract'}
-      </button>
-      {error && <p className="error">{error}</p>}
-      {fields && <ResultTable fields={fields} allFields={allFields} />}
-    </main>
+    <div className="shell">
+      <header className="masthead">
+        <h1>Claim Document Extractor</h1>
+        <p>
+          Drop in a claim PDF to pull out the claim number, policy number, date and amount.
+        </p>
+      </header>
+
+      <div className="workspace">
+        <section aria-label="Upload">
+          <UploadBox file={file} onSelect={handleSelect} disabled={loading} />
+          <button className="primary" onClick={handleExtract} disabled={!file || loading}>
+            {loading ? 'Reading document...' : 'Extract fields'}
+          </button>
+          {error && (
+            <p className="alert" role="alert">
+              {error}
+            </p>
+          )}
+        </section>
+
+        <section className="sheet" aria-live="polite">
+          {fields ? (
+            <ResultTable fields={fields} allFields={allFields} />
+          ) : (
+            <EmptySheet loading={loading} />
+          )}
+        </section>
+      </div>
+    </div>
   )
 }
